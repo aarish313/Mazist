@@ -1,7 +1,7 @@
 const CACHE_NAME = 'mazi-st-offline-v1';
 const URLS_TO_CACHE = [
   './',
-  './mazist-combined-v2.html'
+  './index.html'
 ];
 
 self.addEventListener('install', (event) => {
@@ -47,7 +47,7 @@ self.addEventListener('fetch', (event) => {
       })
       .catch(() => {
         return caches.match(event.request).then((cachedRes) => {
-          return cachedRes || caches.match('./mazist-combined-v2.html');
+          return cachedRes || caches.match('./index.html');
         });
       })
   );
